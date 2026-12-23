@@ -99,6 +99,9 @@ header.site .wrap{width:min(1360px,calc(100% - 48px))}
 .split{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:center}
 .about-logo{display:flex;justify-content:center;padding:50px;border:1px solid var(--line);background:var(--charcoal)}
 .about-logo img{width:min(320px,100%)}
+.about-logo.about-photo{padding:12px;border-color:rgba(201,164,92,.55)}
+.about-logo.about-photo img{width:100%;height:auto;object-fit:contain}
+
 .facts{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
 .facts li{padding-left:26px;position:relative;color:#d8d2c6}
 .facts li::before{content:"";position:absolute;left:0;top:.7em;width:12px;height:1px;background:var(--gold)}
