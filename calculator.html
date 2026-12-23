@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage Calculator | Mortgages with Manny</title>
+<meta name="description" content="Estimate what you could afford with the Mortgages with Manny mortgage calculator.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+  <a class="brand" href="index.html" aria-label="Mortgages with Manny home"><img src="assets/lockup-m-horizontal.png" alt="Mortgages with Manny"></a>
+  <nav id="site-menu" aria-label="Main"><ul>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="client-stories.html">Client Stories</a></li>
+    <li><a href="areas.html">Areas</a></li>
+    <li><a href="beyond-the-bank.html">Beyond The Bank</a></li>
+    <li class="has-sub"><a href="calculator.html" class="active">More</a><button class="sub-toggle" type="button" aria-expanded="false" aria-label="Show More menu"></button>
+      <ul class="sub">
+        <li><a href="calculator.html" class="active">Calculator</a></li>
+        <li><a href="index.html#lenders">Lenders</a></li>
+        <li><a href="index.html#reviews">Reviews</a></li>
+        <li><a href="vip.html">VIP Club</a></li>
+        <li><a href="partners.html">Partners</a></li>
+      </ul>
+    </li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul></nav>
+  <div class="cta"><a class="btn btn-outline btn-sm" href="https://e-khokhar.mtg-app.com/signup?brokerName=emanuel.khokhar&amp;brokerId=c9bf5e63-8038-478b-9442-61d1848c3f94">Apply Now</a><a class="btn btn-gold btn-sm" href="https://calendly.com/emanuel-emanuelkhokhar">Book a Call</a></div>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+</div></header>
+
+<section class="phero center"><div class="wrap">
+  <p class="eyebrow">Mortgage Calculator</p>
+  <h1>See what you <em>could afford.</em></h1>
+  <p class="lead">A planning estimate of the home price and monthly payment that suit your income, down payment and debts, based on the affordability guidelines lenders apply, including the stress test.</p>
+</div></section>
+
+<section class="ivory" id="calculator"><div class="wrap">
+  <div class="calc">
+    <form class="calc-card" id="calc-form" onsubmit="return false">
+      <h2>Your numbers</h2>
+      <label>Annual household income <span>before tax, all borrowers</span></label>
+      <div class="field"><span class="pre">$</span><input id="c-income" type="number" value="120000" min="0" step="1000"></div>
+      <label>Down payment saved</label>
+      <div class="field"><span class="pre">$</span><input id="c-down" type="number" value="60000" min="0" step="1000"></div>
+      <label>Monthly debt payments <span>car, credit cards, loans</span></label>
+      <div class="field"><span class="pre">$</span><input id="c-debts" type="number" value="400" min="0" step="50"></div>
+      <div class="calc-row">
+        <div>
+          <label>Interest rate</label>
+          <div class="field"><input id="c-rate" type="number" value="4.79" min="0" step="0.01"><span class="post">%</span></div>
+        </div>
+        <div>
+          <label>Amortization</label>
+          <select id="c-amort"><option value="25">25 years</option><option value="30">30 years</option><option value="20">20 years</option></select>
+        </div>
+      </div>
+      <div class="calc-row">
+        <div>
+          <label>Property tax <span>per year</span></label>
+          <div class="field"><span class="pre">$</span><input id="c-tax" type="number" value="4200" min="0" step="100"></div>
+        </div>
+        <div>
+          <label>Heating <span>per month</span></label>
+          <div class="field"><span class="pre">$</span><input id="c-heat" type="number" value="150" min="0" step="10"></div>
+        </div>
+      </div>
+      <label>Monthly condo fees <span>enter 0 if none</span></label>
+      <div class="field"><span class="pre">$</span><input id="c-condo" type="number" value="0" min="0" step="25"></div>
+    </form>
+    <div class="calc-card calc-result">
+      <p class="eyebrow">Estimated maximum home price</p>
+      <div class="calc-price" id="c-price">$0</div>
+      <div class="calc-stat"><span>Estimated monthly payment</span><b id="c-pay">$0</b></div>
+      <div class="calc-stat"><span>Mortgage amount</span><b id="c-mort">$0</b></div>
+      <div class="calc-stat"><span>Down payment</span><b id="c-dp">$0</b></div>
+      <div class="calc-stat"><span>Qualifying stress-test rate</span><b id="c-qrate">0%</b></div>
+      <p class="calc-note" id="c-note"></p>
+      <p class="calc-warn" id="c-warn"></p>
+      <div class="actions">
+        <a class="btn btn-gold" href="https://calendly.com/emanuel-emanuelkhokhar">Book a Call</a>
+        <a class="btn btn-dark" href="https://e-khokhar.mtg-app.com/signup?brokerName=emanuel.khokhar&amp;brokerId=c9bf5e63-8038-478b-9442-61d1848c3f94">Start Your Application</a>
+      </div>
+      <p class="calc-disc">Use these figures as a planning guide only, since final approval rests on your credit, proof of income, the property itself and the lender's decision. The calculations apply Canadian affordability guidelines together with the federal stress test, and nothing here is a commitment to lend. Emanuel Khokhar, Mortgage Agent Level 2, FSRA Lic. #M20002328.</p>
+    </div>
+  </div>
+</div></section>
+
+<div class="banner-strip"><img src="assets/banner-tango-manny.png" alt="Tango Financial, Emanuel Khokhar, Mortgage Agent Level 2, M20002328, Mortgages with Manny"></div>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div><img class="logo" src="assets/mwm-logo-gold.png" alt="Mortgages with Manny"><p style="margin-top:18px">Mortgage advice for Ontario homeowners, buyers and investors, from first purchase to renewal.</p></div>
+    <div><h4>Explore</h4><ul>
+      <li><a href="about.html">About Manny</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="beyond-the-bank.html">Beyond The Bank</a></li>
+      <li><a href="index.html#lenders">Lender Partners</a></li>
+      <li><a href="client-stories.html">Client Stories</a></li>
+      <li><a href="partners.html">Referral Partners</a></li>
+      <li><a href="calculator.html">Mortgage Calculator</a></li>
+      <li><a href="vip.html">VIP Club</a></li>
+      <li><a href="https://g.page/r/Cd37Zo8M8JsREB0/review" target="_blank" rel="noopener">Google Reviews</a></li>
+    </ul></div>
+    <div><h4>Resources</h4><ul>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="areas.html">Areas Served</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+    </ul></div>
+    <div><h4>Get in Touch</h4><ul class="social-links">
+      <li><a href="tel:+14163181976">Call Now</a></li>
+      <li><a href="mailto:emanuel@emanuelkhokhar.com">Email</a></li>
+      <li><a href="https://www.instagram.com/mortgageswithmanny/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.tiktok.com/@mortgageswithmanny" target="_blank" rel="noopener">TikTok</a></li>
+      <li><a href="https://www.facebook.com/emanuelkhokhar" target="_blank" rel="noopener">Facebook</a></li>
+      <li><a href="https://www.linkedin.com/in/emanuel-khokhar/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://api.whatsapp.com/send?phone=14163181976" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="https://calendly.com/emanuel-emanuelkhokhar" target="_blank" rel="noopener">Book a Call</a></li>
+    </ul>
+    <div class="tango"><img src="assets/tango-on-logo.png" alt="Tango Ontario"></div></div>
+  </div>
+  <div class="legal"><div>Emanuel Khokhar, Mortgage Agent Level 2, FSRA Lic. #M20002328<br>Brokerage: Tango Financial Mortgage (ON) Corporation, Licence #13691</div><div>Licensed in Ontario.<br>&copy; 2026 Mortgages with Manny. All rights reserved. &middot; <a href="privacy.html">Privacy Policy</a></div></div>
+</div></footer>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var ids=['c-income','c-down','c-debts','c-rate','c-amort','c-tax','c-heat','c-condo'];
+  function money(n){return '$'+Math.round(n).toLocaleString('en-CA');}
+  function minDown(P){ if(P<=500000) return P*0.05; if(P<1500000) return 25000+(P-500000)*0.10; return P*0.20; }
+  function cmhc(ltv){ if(ltv<=0.80) return 0; if(ltv<=0.85) return 0.028; if(ltv<=0.90) return 0.031; return 0.040; }
+  function calc(){
+    var income=+$('c-income').value||0, down=+$('c-down').value||0, debts=+$('c-debts').value||0,
+        rate=+$('c-rate').value||0, amort=+$('c-amort').value||25, tax=+$('c-tax').value||0,
+        heat=+$('c-heat').value||0, condo=+$('c-condo').value||0;
+    var gm=income/12;
+    var qRate=Math.max(rate+2,5.25);
+    var rq=Math.pow(1+qRate/200,1/6)-1;
+    var n=amort*12;
+    var avail=Math.min(0.39*gm, 0.44*gm-debts);
+    var maxPI=avail-(tax/12+heat+0.5*condo);
+    var warn=$('c-warn'); warn.style.display='none';
+    if(maxPI<=0||income<=0){
+      $('c-price').textContent='n/a';
+      $('c-pay').textContent='$0';$('c-mort').textContent='$0';$('c-dp').textContent=money(down);
+      $('c-qrate').textContent=qRate.toFixed(2)+'%';
+      $('c-note').textContent='With these numbers, monthly obligations already use up the room lenders allow. Lowering debts or adjusting the inputs will help, or book a call and we can go through it together.';
+      return;
+    }
+    var maxMortgage=maxPI*(1-Math.pow(1+rq,-n))/rq;
+    var priceIncome=maxMortgage+down;
+    var priceByDown = down<=25000 ? down/0.05 : down<=125000 ? 500000+(down-25000)/0.10 : Math.max(1500000, down/0.20);
+    var limitedByDown = priceByDown < priceIncome;
+    var maxPrice=Math.min(priceIncome, priceByDown);
+    var mortgage=Math.max(0, maxPrice-down);
+    var ltv=maxPrice?mortgage/maxPrice:0;
+    var insured=ltv>0.80;
+    var premium=insured?mortgage*cmhc(ltv):0;
+    var totalMort=mortgage+premium;
+    var rM=Math.pow(1+rate/200,1/6)-1;
+    var pay=rM===0? totalMort/n : totalMort*rM/(1-Math.pow(1+rM,-n));
+    $('c-price').textContent=money(maxPrice);
+    $('c-pay').textContent=money(pay)+'/mo';
+    $('c-mort').textContent=money(totalMort);
+    $('c-dp').textContent=money(down)+(maxPrice?'  ('+(down/maxPrice*100).toFixed(0)+'%)':'');
+    $('c-qrate').textContent=qRate.toFixed(2)+'%';
+    var note = limitedByDown
+      ? 'At this price your estimate is set by your down payment, not your income. You may qualify for more with a larger down payment. '
+      : 'This estimate is set by your income and the stress test. ';
+    note += insured
+      ? 'Since your down payment is under 20%, mortgage default insurance of about '+money(premium)+' is added to the loan.'
+      : 'With 20% or more down, no mortgage insurance is required.';
+    $('c-note').textContent=note;
+    if(down<minDown(maxPrice)-1){
+      warn.style.display='block';
+      warn.textContent='The minimum down payment for a '+money(maxPrice)+' home is about '+money(minDown(maxPrice))+'. This estimate assumes you can meet that minimum.';
+    }
+  }
+  ids.forEach(function(id){ var el=$(id); if(el){el.addEventListener('input',calc);el.addEventListener('change',calc);} });
+  calc();
+})();
+</script>
+
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'), menu=document.getElementById('site-menu');
+  if(!btn||!menu) return;
+  function closeMenu(){menu.classList.remove('open');btn.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Open menu');document.body.classList.remove('menu-open');}
+  btn.addEventListener('click',function(){
+    var open=!menu.classList.contains('open');
+    menu.classList.toggle('open',open);btn.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',open?'true':'false');btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+    document.body.classList.toggle('menu-open',open);
+  });
+  menu.querySelectorAll('.sub-toggle').forEach(function(t){
+    t.addEventListener('click',function(e){
+      e.preventDefault();
+      var li=t.parentNode, open=!li.classList.contains('open');
+      li.classList.toggle('open',open);t.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+  menu.addEventListener('click',function(e){ if(e.target.tagName==='A' && window.innerWidth<=1100) closeMenu(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeMenu(); });
+  window.addEventListener('resize',function(){ if(window.innerWidth>1100) closeMenu(); });
+})();
+</script>
+</body>
+</html>
