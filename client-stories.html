@@ -6,7 +6,7 @@
 <title>Client Stories | Mortgages with Manny</title>
 <meta name="description" content="Client stories from Emanuel (Manny) Khokhar, showing how self-employed, refinance and debt consolidation files are approached.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="styles-nav.css">
+<link rel="stylesheet" href="styles-row.css">
 </head>
 <body>
 <header class="site"><div class="wrap nav">
@@ -16,14 +16,15 @@
     <li><a href="services.html">Services</a></li>
     <li><a href="faq.html">FAQ</a></li>
     <li><a href="client-stories.html" class="active">Client Stories</a></li>
-    <li><a href="areas.html">Areas</a></li>
+    <li><a href="index.html#reviews">Reviews</a></li>
     <li><a href="beyond-the-bank.html">Beyond The Bank</a></li>
     <li><a href="calculator.html">Calculator</a></li>
-    <li><a href="index.html#lenders">Lenders</a></li>
-    <li><a href="index.html#reviews">Reviews</a></li>
     <li><a href="vip.html">VIP Club</a></li>
+    <li><a href="areas.html">Areas</a></li>
+    <li><a href="index.html#lenders">Lenders</a></li>
     <li><a href="partners.html">Partners</a></li>
     <li><a href="index.html#contact">Contact</a></li>
+    <li class="has-sub nav-more" hidden><a href="#" aria-haspopup="true" aria-expanded="false">More</a><ul class="sub"></ul></li>
   </ul></nav>
   <div class="cta"><a class="btn btn-outline btn-sm" href="https://e-khokhar.mtg-app.com/signup?brokerName=emanuel.khokhar&amp;brokerId=c9bf5e63-8038-478b-9442-61d1848c3f94">Apply Now</a><a class="btn btn-gold btn-sm" href="https://calendly.com/emanuel-emanuelkhokhar">Book a Call</a></div>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
@@ -138,6 +139,57 @@
   menu.addEventListener('click',function(e){ if(e.target.tagName==='A' && window.innerWidth<=1100) closeMenu(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeMenu(); });
   window.addEventListener('resize',function(){ if(window.innerWidth>1100) closeMenu(); });
+})();
+</script>
+<script>
+(function(){
+  var menu=document.getElementById('site-menu');
+  if(!menu) return;
+  var ul=menu.querySelector(':scope > ul');
+  var more=ul && ul.querySelector('.nav-more');
+  if(!ul||!more) return;
+  var sub=more.querySelector('ul.sub');
+  var moreLink=more.querySelector('a');
+  function restore(){
+    while(sub.firstElementChild) ul.insertBefore(sub.firstElementChild, more);
+    more.hidden=true;
+    more.classList.remove('open');
+    moreLink.setAttribute('aria-expanded','false');
+  }
+  function fit(){
+    restore();
+    if(window.innerWidth<=900) return;
+    if(ul.scrollWidth<=ul.clientWidth+1) return;
+    more.hidden=false;
+    var guard=0;
+    while(ul.scrollWidth>ul.clientWidth+1 && guard<20){
+      var items=[].slice.call(ul.children).filter(function(li){return li!==more;});
+      if(items.length<2) break;
+      sub.insertBefore(items[items.length-1], sub.firstElementChild);
+      guard++;
+    }
+  }
+  moreLink.addEventListener('click', function(e){
+    e.preventDefault();
+    var open=!more.classList.contains('open');
+    more.classList.toggle('open', open);
+    moreLink.setAttribute('aria-expanded', open?'true':'false');
+  });
+  document.addEventListener('click', function(e){
+    if(!more.contains(e.target)){
+      more.classList.remove('open');
+      moreLink.setAttribute('aria-expanded','false');
+    }
+  });
+  var scheduled=false;
+  function schedule(){
+    if(scheduled) return;
+    scheduled=true;
+    requestAnimationFrame(function(){ scheduled=false; fit(); });
+  }
+  window.addEventListener('resize', schedule);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit();
 })();
 </script>
 </body>
